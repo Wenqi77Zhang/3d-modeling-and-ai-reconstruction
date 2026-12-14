@@ -1,54 +1,47 @@
 # Smart Manufacturing: AI Reconstruction of a Christmas Snow Globe Ornament for 3D Printing
 
-![Christmas snow globe ornament — traditional Blender model](traditional_modeling/references/01_Native_Blender_Render.png)
+We modeled a dry snow globe in Blender and reconstructed it in Meshy from [a single image](ai_reconstruction/references/input.png). The comparison examines how well the AI model preserves the ornament's proportions, surface detail and features needed for printing and assembly.
 
-*Traditional reference model rendered directly in Blender.*
+## Models and downloads
 
-A Christmas tabletop ornament model for smart manufacturing studies in AI-assisted reconstruction, material evaluation, and 3D printing preparation. The project compares traditional Blender modeling with AI-assisted reconstruction of the same ornament, including geometry, material appearance, and manufacturability.
+| Traditional modeling · Blender | AI reconstruction · Meshy 6 Lite |
+| :---: | :---: |
+| [<img src="traditional_modeling/references/01_Native_Blender_Render.png" width="400" alt="Blender render of the assembled snow globe">](traditional_modeling/references/01_Native_Blender_Render.png) | [<img src="ai_reconstruction/references/meshy6lite_reuploaded_preview.png" width="346" alt="Meshy preview of the selected 6 Lite model after material adjustments">](ai_reconstruction/references/meshy6lite_reuploaded_preview.png) |
+| [Download OBJ · v1.1.1](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/v1.1.1/SnowGlobe_OBJ_v1.1.1.zip) | [Download OBJ · v0.1.0 preview](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/ai-v0.1.0/SnowGlobe_AI_v0.1.0.zip) |
+| [Modeling report](traditional_modeling/Modeling_Report.en.md) | [AI reconstruction report](ai_reconstruction/AI_Reconstruction_Report.en.md) |
 
-The traditional reference model comprises nine parts: a glass cover, an engraved wood base, a snow insert, two trees, a bunny, and three gifts. Its assembly measures approximately **237.04 × 237.04 × 200.00 mm**. It is a dry display, with no liquid-filling or sealing system.
+## Model comparison
 
-## Models and Downloads
+Both models are **200 mm tall**. At that height, the AI reconstruction is about **12 mm wider** than the Blender reference.
 
-| Project component | Documentation | Model package |
-| --- | --- | --- |
-| Traditional modeling | [Overview and import instructions](traditional_modeling/README.md) · [Modeling report](traditional_modeling/Modeling_Report.en.md) | [Traditional OBJ package — v1.1.1](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/v1.1.1/SnowGlobe_OBJ_v1.1.1.zip) |
-| AI reconstruction | [Files and export guidance](ai_reconstruction/README.md) · [Technical report](ai_reconstruction/AI_Reconstruction_Report.en.md) | [AI OBJ package — v0.1.0 (preview)](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/ai-v0.1.0/SnowGlobe_AI_v0.1.0.zip) |
+The **Blender model** keeps nine objects in their assembled positions. The snow insert, two trees, bunny and three gifts are designed for separate resin printing. The [assembly drawings](traditional_modeling/Modeling_Report.en.md#assembly-and-interfaces) show how the six ornaments fit into the snow insert and how the glass cover seats in the engraved wooden base.
 
-The AI preview uses **Meshy 6 Lite v01** and retains 380,906 triangles at a height of 200 mm. The [rear-view inspection](ai_reconstruction/AI_Reconstruction_Report.en.md#rear-view-inspection) shows the remaining transparency and surface issues. Both packages open independently.
+The **Meshy 6 Lite v01** mesh captures the cover, base and interior ornaments in a single object. We selected it because it preserved the main forms and could be exported at no extra cost. We kept all 380,906 triangles, adjusted the glass material to reveal the interior and applied the base lettering as a texture. The [rear-view inspection](ai_reconstruction/AI_Reconstruction_Report.en.md#rear-view-inspection) shows uneven glass transparency and dark seams along the snow rim. Wall thickness, fit and printability still need assessment.
 
-## Project Structure
+## Import into Blender
 
-The local workspace separates the traditional model from the AI reconstruction.
+The traditional OBJ uses millimeters. The AI OBJ uses meters.
 
-```text
-README.md
-traditional_modeling/
-  README.md
-  Modeling_Report.en.md
-  references/                 # Four figures used by the traditional report
-  SnowGlobe_Complete.obj       # Local asset; distributed through Releases
-  SnowGlobe_Complete.mtl       # Local asset; distributed through Releases
-  textures/                   # Local assets; distributed through Releases
-ai_reconstruction/
-  README.md
-  AI_Reconstruction_Report.en.md
-  references/                 # Images used in the AI technical report
-  inputs/                     # Local reference images and input preparation
-  raw_generations/            # Local, unmodified AI outputs
-  working_files/              # Local refinement and validation files
-  final_export/               # Local source for the AI release package
-release_packages/            # Local ZIP archives for release preparation
-```
+1. Extract each ZIP into its own folder. Keep the OBJ, its matching MTL file and the `textures/` folder together.
+2. To open each model in a separate scene, go to **Scene Properties → Units**. Choose **Metric** and **Millimeters**, then set **Unit Scale** as shown below.
+3. Choose **File → Import → Wavefront (.obj)**. Set **Scale** to **1**, **Forward** to **−Z** and **Up** to **Y**. Check the overall dimensions before moving any parts.
 
-A clone contains the documentation and figures. Download the model packages from the table above and extract each into its own directory.
+| OBJ file | Unit Scale | Width × depth × height (mm) |
+| --- | ---: | ---: |
+| `SnowGlobe_Complete.obj` | 0.001 | 237.04 × 237.04 × 200.00 |
+| `SnowGlobe_AI.obj` | 1 | 248.88 × 248.93 × 200.00 |
 
-## Asset Distribution
+**To compare both models in one scene**, keep **Unit Scale** at **1**. Set the import scale to **0.001** for the traditional OBJ and **1** for the AI OBJ. Move the AI model 300 mm along the X axis to view them side by side.
 
-| Location | Contents |
-| --- | --- |
-| Git repository | Project READMEs, technical reports, and selected figures needed to understand the models |
-| GitHub Releases | Separate traditional and AI model packages, containing final exports and required material/texture files |
-| Local workspace only | Input collections, raw AI generations, editing scenes, intermediate files, logs, and release ZIPs awaiting upload |
+Switch to **Material Preview** or **Rendered** to inspect the glass. For the traditional model, see the [material settings](traditional_modeling/Modeling_Report.en.md#import-and-material-settings). For the AI model, check that the alpha channel of `basecolor_alpha.png` controls opacity and that `normal.png` supplies surface detail.
 
-Use the named release attachments `SnowGlobe_OBJ_v1.1.1.zip` and `SnowGlobe_AI_v0.1.0.zip`. The automatic source archives contain documentation and figures only.
+## Project files
+
+The `traditional_modeling/` and `ai_reconstruction/` folders each contain a technical report and its figures in `references/`. Use the [model downloads](#models-and-downloads) for the OBJ packages. GitHub's source archives contain the documentation and figures only.
+
+<details>
+<summary>Local editing files</summary>
+
+For the traditional model, place the extracted OBJ, MTL and `textures/` in `traditional_modeling/`. For the selected AI model, continue editing from a copy of `ai_reconstruction/final_export/meshy6lite_refined_v01/SnowGlobe_AI_Editable.blend`. The Blender scene, original AI generations and intermediate files stay in the local workspace.
+
+</details>
