@@ -7,14 +7,14 @@ We modeled a dry snow globe in Blender and reconstructed it in Meshy from [a sin
 | Traditional modeling · Blender | AI reconstruction · Meshy 6 Lite |
 | :---: | :---: |
 | [<img src="traditional_modeling/references/01_Native_Blender_Render.png" width="400" alt="Blender render of the assembled snow globe">](traditional_modeling/references/01_Native_Blender_Render.png) | [<img src="ai_reconstruction/references/meshy6lite_reuploaded_preview.png" width="346" alt="Meshy preview of the selected 6 Lite model after material adjustments">](ai_reconstruction/references/meshy6lite_reuploaded_preview.png) |
-| [Download OBJ · v1.1.1](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/v1.1.1/SnowGlobe_OBJ_v1.1.1.zip) | [Download OBJ · v0.1.0 preview](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/ai-v0.1.0/SnowGlobe_AI_v0.1.0.zip) |
-| [Modeling report](traditional_modeling/Modeling_Report.en.md) | [AI reconstruction report](ai_reconstruction/AI_Reconstruction_Report.en.md) |
+| [Download OBJ · v1.1.1](https://github.com/Wenqi77Zhang/3d-modeling-and-ai-reconstruction/releases/download/v1.1.1/SnowGlobe_OBJ_v1.1.1.zip) | [Download OBJ · v0.1.0 preview](https://github.com/Wenqi77Zhang/3d-modeling-and-ai-reconstruction/releases/download/ai-v0.1.0/SnowGlobe_AI_v0.1.0.zip) |
+| [Traditional modeling report](traditional_modeling/Traditional_Modeling_Report.en.md) | [AI reconstruction report](ai_reconstruction/AI_Reconstruction_Report.en.md) |
 
 ## Model comparison
 
 Both models are **200 mm tall**. At that height, the AI reconstruction is about **12 mm wider** than the Blender reference.
 
-The **Blender model** keeps nine objects in their assembled positions. The snow insert, two trees, bunny and three gifts are designed for separate resin printing. The [assembly drawings](traditional_modeling/Modeling_Report.en.md#assembly-and-interfaces) show how the six ornaments fit into the snow insert and how the glass cover seats in the engraved wooden base.
+The **Blender model** keeps nine objects in their assembled positions. The snow insert, two trees, bunny and three gifts are designed for separate resin printing. The [assembly drawings](traditional_modeling/Traditional_Modeling_Report.en.md#assembly-and-interfaces) show how the six ornaments fit into the snow insert and how the glass cover seats in the engraved wooden base.
 
 The **Meshy 6 Lite v01** mesh captures the cover, base and interior ornaments in a single object. We selected it because it preserved the main forms and could be exported at no extra cost. We kept all 380,906 triangles, adjusted the glass material to reveal the interior and applied the base lettering as a texture. The [rear-view inspection](ai_reconstruction/AI_Reconstruction_Report.en.md#rear-view-inspection) shows uneven glass transparency and dark seams along the snow rim. Wall thickness, fit and printability still need assessment.
 
@@ -33,7 +33,7 @@ The traditional OBJ uses millimeters. The AI OBJ uses meters.
 
 **To compare both models in one scene**, keep **Unit Scale** at **1**. Set the import scale to **0.001** for the traditional OBJ and **1** for the AI OBJ. Move the AI model 300 mm along the X axis to view them side by side.
 
-Switch to **Material Preview** or **Rendered** to inspect the glass. For the traditional model, see the [material settings](traditional_modeling/Modeling_Report.en.md#import-and-material-settings). For the AI model, check that the alpha channel of `basecolor_alpha.png` controls opacity and that `normal.png` supplies surface detail.
+Switch to **Material Preview** or **Rendered** to inspect the glass. For the traditional model, see the [material settings](traditional_modeling/Traditional_Modeling_Report.en.md#import-and-material-settings). For the AI model, check that the alpha channel of `basecolor_alpha.png` controls opacity and that `normal.png` supplies surface detail.
 
 ## Project files
 

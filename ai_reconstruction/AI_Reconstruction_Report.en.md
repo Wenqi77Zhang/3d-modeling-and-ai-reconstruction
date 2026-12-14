@@ -1,6 +1,6 @@
 # Christmas Snow Globe Ornament — AI Reconstruction Technical Report
 
-This report describes image-based AI reconstruction of a Christmas snow globe ornament using existing product images. Input sources include photographs, screenshots, and existing rendered images. The [traditional modeling report](../traditional_modeling/Modeling_Report.en.md) documents the comparison baseline.
+This report describes image-based AI reconstruction of a Christmas snow globe ornament using existing product images. Input sources include photographs, screenshots, and existing rendered images. The [traditional modeling report](../traditional_modeling/Traditional_Modeling_Report.en.md) documents the comparison baseline.
 
 ## AI 3D Reconstruction Workflow
 
