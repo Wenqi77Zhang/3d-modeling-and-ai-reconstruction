@@ -13,13 +13,13 @@ The traditional reference model comprises nine parts: a glass cover, an engraved
 | Project component | Documentation | Model package |
 | --- | --- | --- |
 | Traditional modeling | [Overview and import instructions](traditional_modeling/README.md) · [Modeling report](traditional_modeling/Modeling_Report.en.md) | [Traditional OBJ package — v1.1.1](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/v1.1.1/SnowGlobe_OBJ_v1.1.1.zip) |
-| AI reconstruction | [Files and export guidance](ai_reconstruction/README.md) · [Technical report](ai_reconstruction/AI_Reconstruction_Report.en.md) | No AI model package has been released yet |
+| AI reconstruction | [Files and export guidance](ai_reconstruction/README.md) · [Technical report](ai_reconstruction/AI_Reconstruction_Report.en.md) | [AI OBJ package — v0.1.0 (preview)](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/ai-v0.1.0/SnowGlobe_AI_v0.1.0.zip) |
 
-The traditional report documents the reference geometry, assembly interfaces, and material settings. The AI technical report contains the reconstruction objectives, constraints, and workflow; generation and evaluation findings will be added as work progresses.
+The AI preview uses **Meshy 6 Lite v01** and retains 380,906 triangles at a height of 200 mm. The [rear-view inspection](ai_reconstruction/AI_Reconstruction_Report.en.md#rear-view-inspection) shows the remaining transparency and surface issues. Both packages open independently.
 
 ## Project Structure
 
-The local workspace keeps the two modeling approaches in separate directories:
+The local workspace separates the traditional model from the AI reconstruction.
 
 ```text
 README.md
@@ -33,15 +33,15 @@ traditional_modeling/
 ai_reconstruction/
   README.md
   AI_Reconstruction_Report.en.md
-  references/                 # Reserved for selected public input/comparison figures
+  references/                 # Images used in the AI technical report
   inputs/                     # Local reference images and input preparation
   raw_generations/            # Local, unmodified AI outputs
   working_files/              # Local refinement and validation files
-  final_export/               # Local, validated model files for a future Release
+  final_export/               # Local source for the AI release package
 release_packages/            # Local ZIP archives for release preparation
 ```
 
-Empty working directories and ignored assets are not included in a Git clone. The existing traditional Release keeps its original package layout; see the [traditional modeling instructions](traditional_modeling/README.md) for placing its model assets in this workspace.
+A clone contains the documentation and figures. Download the model packages from the table above and extract each into its own directory.
 
 ## Asset Distribution
 
@@ -51,6 +51,4 @@ Empty working directories and ignored assets are not included in a Git clone. Th
 | GitHub Releases | Separate traditional and AI model packages, containing final exports and required material/texture files |
 | Local workspace only | Input collections, raw AI generations, editing scenes, intermediate files, logs, and release ZIPs awaiting upload |
 
-The AI reconstruction directory is excluded from Git by default, with explicit exceptions for its README, reconstruction technical report, and two selected input/comparison figures. Other working files stay local. Model binaries and textures are excluded from Git; download the named model package from Releases, rather than GitHub's automatic source-code archive.
-
-Traditional and AI packages use distinct filenames and directories. The existing traditional package is `SnowGlobe_OBJ_v1.1.1.zip`; future AI packages will use `SnowGlobe_AI_vX.Y.Z.zip`. AI exports must record their own units, axes, materials, and import settings.
+Use the named release attachments `SnowGlobe_OBJ_v1.1.1.zip` and `SnowGlobe_AI_v0.1.0.zip`. The automatic source archives contain documentation and figures only.

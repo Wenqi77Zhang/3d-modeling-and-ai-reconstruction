@@ -2,50 +2,28 @@
 
 [Project overview](../README.md) · [Technical report and workflow](AI_Reconstruction_Report.en.md) · [Traditional reference model](../traditional_modeling/README.md)
 
-This directory contains the AI reconstruction files and technical documentation for the Christmas snow globe ornament.
+**[Download the AI OBJ package — v0.1.0 (preview)](https://github.com/Wenqi77Zhang/christmas-snow-globe/releases/download/ai-v0.1.0/SnowGlobe_AI_v0.1.0.zip)**
 
-The technical report currently documents the objectives, constraints, and workflow. AI model generation and validation have not started.
+**Meshy 6 Lite v01** reproduces the dome, base and interior ornaments. Meshy 6 captured finer decorative details, but the existing 6 Lite export already provided a usable prototype without an additional subscription. The [technical report](AI_Reconstruction_Report.en.md) compares the generated models and documents the material adjustments.
+
+## Opening the model
+
+1. Extract `SnowGlobe_AI_v0.1.0.zip` and keep `SnowGlobe_AI.obj`, `SnowGlobe_AI.mtl` and `textures/` together.
+2. In Blender, choose **File → Import → Wavefront (.obj)**. Use scale **1**, forward **−Z** and up **Y**.
+3. Check the imported height of **200 mm**. One OBJ unit represents one metre. If your importer treats OBJ units as millimetres, apply a uniform scale of 1,000.
+
+Blender 5.3 imported one mesh with 190,279 vertices, 380,906 triangles and both 4K maps. The base colour texture also supplies opacity. Transparency can vary between viewers. See the [rear-view inspection](AI_Reconstruction_Report.en.md#rear-view-inspection) for the glass and snow rim issues. Assembly fit and printability remain to be evaluated.
 
 ## Local Working Directories
 
 | Directory | Contents |
 | --- | --- |
-| `inputs/` | Reference renders and prepared images used for generation |
-| `raw_generations/` | Original downloaded AI outputs, retained before editing |
+| `inputs/` | Original photographs, screenshots, existing rendered images, and preprocessed image inputs |
+| `raw_generations/` | Generation settings, preview evidence, and original AI outputs when downloaded |
 | `working_files/` | Copies used for mesh refinement, scale alignment, and validation |
 | `final_export/` | Selected model exports after validation, with matching materials and textures where applicable |
 | `references/` | Selected figures that explain the input and comparison results |
 
-Continue refinement from a copy of the selected AI output in `working_files/`. Keep the original generation in `raw_generations/` and use `traditional_modeling/` only as the reference. This keeps the traditional baseline, original AI output, and edited AI result distinguishable.
+Only this README, the [technical report](AI_Reconstruction_Report.en.md) and its figures are included in this directory on GitHub. The OBJ package is available through the release link above. The input collection, raw outputs, Blender scenes and working records stay local.
 
-Working directories are local and ignored by Git. They may be created as needed after cloning; empty directories are not stored in Git.
-
-## Minimum Repository Contents
-
-The directory is excluded from Git by default. Only the following paths are eligible for inclusion:
-
-| Path | Purpose |
-| --- | --- |
-| `README.md` | Documentation links and file guidance |
-| `AI_Reconstruction_Report.en.md` | Objectives, constraints, workflow, and subsequent method and evaluation findings |
-| `references/input.png` | Future selected input figure used for reconstruction |
-| `references/comparison.png` | Future comparison of the traditional reference and final AI result |
-
-The README and technical report are present. Add the selected figures when evidence is available, and extend the report with actual generation settings, refinement steps, measured findings, limitations, and package versions as work progresses.
-
-Input collections, unused generations, draft notes, editing scenes, intermediate exports, logs, and account information stay local. Review the selected public figures and report before inclusion; file eligibility alone does not make a file ready to publish.
-
-## Model Release Package
-
-Distribute the selected AI model as a separate Release attachment named `SnowGlobe_AI_vX.Y.Z.zip`. Build it from `final_export/`, with a package-specific `README.md`, and keep the prepared ZIP in the local `release_packages/` directory at the project root.
-
-| Package item | Purpose |
-| --- | --- |
-| `SnowGlobe_AI.obj` | Final AI-reconstructed geometry |
-| `SnowGlobe_AI.mtl` | Matching material definitions, if used by the OBJ |
-| `textures/` | Texture files referenced by the materials, if used |
-| `README.md` | Actual export units, orientation, import settings, version, validation findings, and known limitations |
-
-Keep OBJ material references and texture paths consistent with the files included. Verify the exported model's scale and appearance after import. The traditional model's import settings must not be assumed to apply to the AI export.
-
-Include only the final export and files needed to open and understand it. Keep raw generations and working files outside the Release package. Publish the AI package separately from `SnowGlobe_OBJ_v1.1.1.zip`, so the traditional and AI models can be downloaded and compared independently.
+For the local handoff, open `final_export/meshy6lite_refined_v01/SnowGlobe_AI_Editable.blend`. Keep the original Meshy 6 Lite export in `raw_generations/meshy6lite_01/source_download/` and save further edits as separate versions.
