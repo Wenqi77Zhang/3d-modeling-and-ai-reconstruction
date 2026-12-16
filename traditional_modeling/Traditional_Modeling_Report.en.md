@@ -1,6 +1,6 @@
 # Christmas Snow Globe Ornament — Traditional Modeling Report
 
-A 200 mm tabletop ornament comprising a glass cover, an engraved wood base, and seven interior parts for separate resin printing and assembly. The design is a dry display; it has no liquid-filling or sealing system.
+This 200 mm tabletop ornament has a glass cover, an engraved wood base and seven interior parts designed for separate resin printing. The globe contains no liquid.
 
 ## Appearance
 
@@ -28,35 +28,34 @@ Part names match the figure labels. OBJ object names are the exact identifiers u
 
 ![Front, right, rear and top orthographic views](references/02_Orthographic_Views.png)
 
-The four views share a 20 mm reference grid and use Blender's Z-up axes. In the vertical views, Z = 0 is the wood base underside. The dashed outline represents the hidden glass cover. Use model coordinates and written dimensions to reproduce this reference model, rather than measuring image pixels.
+The four views share a 20 mm reference grid and use Blender's Z-up axes. In the vertical views, Z = 0 is the wood base underside. The dashed outline represents the hidden glass cover. Use the model coordinates and written dimensions to reproduce the assembly.
 
 ## Assembly and Interfaces
 
 ![Nine-part exploded assembly](references/03_Exploded_Assembly.png)
 
-Print and finish the seven interior parts separately. Bond the two trees, bunny, and three gifts into the snow insert's six locating recesses; place the snow insert on the wood base and lower the glass cover vertically into the glass seat. Preserve the OBJ's assembly positions. The exploded offsets and partial glass cover cutaway are drawing conventions only.
+Print and finish the seven interior parts separately. Bond the two trees, bunny, and three gifts into the snow insert's six locating recesses. Place the snow insert on the wood base and lower the glass cover vertically into the glass seat. Preserve the OBJ's assembly positions. The exploded offsets and partial glass cover cutaway are drawing conventions only.
 
 | Feature | Requirement |
 | --- | --- |
-| Glass cover | Approximate wall thickness 2.13 mm; bottom opening ID 198.28 mm; maximum internal width 208.12 mm |
-| Glass seat | Continuous annular groove in the wood base; inner lip diameter 197.30 mm, outer crest diameter 208.04 mm; nominal rim-support level 29.46 mm above the wood base underside |
-| Glass opening clearance | Calculated radial clearance approximately 0.458 mm around the widest interior part; the glass cover rim nominally rests on the glass seat |
-| Snow insert perimeter | Lower edge radius 98.35 mm; maximum radius 98.65 mm. Preserve the clearance to the glass cover and the six locating recesses |
-| Locating recesses | Six recesses in the snow insert; original allowance approximately 0.20 mm per side. The smaller left tree foot has a slightly larger, unquantified gap |
+| Glass cover | Approximate wall thickness 2.13 mm, opening diameter 198.28 mm, maximum internal width 208.12 mm |
+| Glass seat | Continuous annular groove in the wood base with a 197.30 mm inner lip diameter and a 208.04 mm outer crest diameter. The rim rests 29.46 mm above the underside of the base |
+| Glass opening clearance | Calculated radial clearance approximately 0.458 mm around the widest interior part |
+| Snow insert perimeter | Lower edge radius 98.35 mm, maximum radius 98.65 mm. Preserve the clearance to the glass cover and the six locating recesses |
+| Locating recesses | Six recesses in the snow insert with an allowance of approximately 0.20 mm per side. The smaller left tree foot has a slightly larger, unquantified gap |
 | Engraving | Preserve the V-shaped *Merry Christmas* cut, maximum depth approximately 1.58 mm |
 
 ![Central section and locating interfaces](references/04_Sections_and_Interfaces.png)
 
-Preserve the glass cover's internal cavity, the glass seat bearing surface, bow-loop openings, and integrated ornament connections. Retain the 171 spherical ornaments and 33 permanent supports. Each spiral garland has approximately 3.5 turns; nominal wire diameters are approximately 1.18 mm on the left tree and 1.20 mm on the right tree. The interior parts are solid; temporary printing supports are not included.
+Preserve the glass cover's internal cavity, the glass seat bearing surface, bow-loop openings, and integrated ornament connections. Retain the 171 spherical ornaments and 33 permanent supports. Each spiral garland has approximately 3.5 turns. Nominal wire diameters are approximately 1.18 mm on the left tree and 1.20 mm on the right tree. The seven interior parts are solid. Temporary printing supports are excluded.
 
 ## Import and Material Settings
 
-Keep `SnowGlobe_Complete.obj`, its matching MTL, and the `textures` folder together. Import with scale **1**, forward **-Z**, and up **Y**. Set Blender to Metric with Unit Scale **0.001** and length in millimeters; verify the 200 mm assembled height without rescaling individual parts.
+Use the [OBJ import settings](../README.md#import-into-blender) and check that the assembly is **200 mm** high. Preserve the relative positions of all nine parts.
 
 | Setting | Value |
 | --- | --- |
-| `BaseColor.png` | sRGB |
-| `Roughness.exr`, `Normal.exr` | Linear Rec.709 or appropriate non-color data; connect the tangent-space normal map through a Normal Map node |
-| Glass cover material — Principled BSDF | Transmission 1.0; IOR 1.45; roughness 0.035 |
-| Environment | `interior.exr`; rotation approximately 133°; strength 1.0 |
-| Color management | AgX; Look None; exposure 0; gamma 1 |
+| Base color | sRGB |
+| Roughness and normals | Non-color data. Connect the tangent-space normal map through a Normal Map node. |
+| Glass cover | Principled BSDF with transmission 1.0, refractive index 1.45 and roughness 0.035 |
+| Color management | AgX, Look None, exposure 0, gamma 1 |

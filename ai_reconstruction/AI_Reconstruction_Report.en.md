@@ -1,26 +1,27 @@
 # Christmas Snow Globe Ornament — AI Reconstruction Technical Report
 
-This report describes image-based AI reconstruction of a Christmas snow globe ornament using existing product images. Input sources include photographs, screenshots, and existing rendered images. The [traditional modeling report](../traditional_modeling/Traditional_Modeling_Report.en.md) documents the comparison baseline.
+We reconstructed a Christmas snow globe from a single product image. We first tested whether image-to-3D tools could recover the ornaments behind the glass. We then used GPT to generate a Blender script from the same image and compared both approaches with the [traditional model](../traditional_modeling/Traditional_Modeling_Report.en.md).
 
 ## AI 3D Reconstruction Workflow
 
-The workflow below outlines the reconstruction stages and the feedback loop used to refine the model before export.
+We used the following workflow to select a model and assess it for assembly and 3D printing.
 
 ```mermaid
 flowchart TD
     A[/"Product Reference Images"/]
     B["Define Reconstruction Objectives<br/>and Constraints"]
     C["Render and Preprocess<br/>Reference Images"]
-    D["AI-Based 3D Reconstruction<br/>Image-to-Mesh Generation"]
-    E["Scale Alignment<br/>and Mesh Refinement"]
-    F["Geometry and Manufacturability Assessment<br/>Dimensional Deviation, Mesh Quality,<br/>Assembly Fit and Wall Thickness"]
-    G{"Reconstruction<br/>Requirements Met?"}
-    H[/"Reconstructed Model<br/>OBJ, Materials and Textures"/]
+    D["AI-Based 3D Reconstruction<br/>Image-to-Mesh or Blender Python"]
+    E["Align Scale and Inspect<br/>the Cover and Interior"]
+    F["Refine Geometry and Materials"]
+    G{"Complete Scene and<br/>Editable Cover?"}
+    H[/"Select and Export the Model<br/>OBJ, Materials and Textures"/]
+    I["Compare with Traditional Modeling<br/>and Assess Manufacturability"]
 
     A --> B --> C --> D --> E --> F --> G
-    A -. Visual Reference .-> F
-    G -->|No: Iterative Refinement| E
-    G -->|Yes| H
+    G -->|Revise input or method| C
+    G -->|Refine model| F
+    G -->|Yes| H --> I
 ```
 
 ## Reconstruction Objectives and Constraints
@@ -37,7 +38,7 @@ Reconstruct the snow globe's appearance from 2D reference images and assess the 
 | Appearance | Keep the glass cover, wood base, snow insert, two trees, bunny, and three gifts recognizable, with comparable layout and proportions. Interior objects must have actual 3D geometry. |
 | Scale | Uniformly scale the comparison model to a height of 200 mm. |
 | Output | Provide an editable mesh exported as OBJ, with its referenced material and texture files where used. |
-| Refinement scope | Correct major appearance defects. Minor decoration, lettering, and texture differences are acceptable; cavities, locating recesses, and separable parts need not be fully recovered. |
+| Refinement scope | Correct major appearance defects. Minor variations in decoration, lettering and texture are acceptable. Record any missing cavities, locating recesses or separable parts. |
 | Manufacturability | Inspect cavities, openings, thin features, and unintended connections. Document defects, manufacturing implications, improvements, and remaining limitations. |
 
 ## Reference Image Rendering and Preprocessing
@@ -67,14 +68,14 @@ Change only the background and lighting/reflection appearance as needed for clar
 
 *Figure 1. Reference image before and after 2D retouching.*
 
-The processed image has a lighter background, less glass glare, and clearer interior objects. The main object count and arrangement remain recognizable, with the following detail changes:
+The lighter background and reduced glare make the ornaments easier to see. The layout is unchanged, but the retouching altered several details.
 
 | Area | Observed change |
 | --- | --- |
-| Bunny and snow | The bunny and three snowballs appear smoother and rounder; the snow insert's faceted front edge becomes a smoother, wavy outline. |
-| Tree decorations | Leaf edges and gold garland on the left tree are redrawn in the former reflection band; stars and beads appear sharper. Details previously obscured by glare include AI estimates. |
+| Bunny and snow | The bunny and three snowballs appear smoother and rounder. The snow insert's faceted front edge becomes a smoother, wavy outline. |
+| Tree decorations | Leaf edges and gold garland on the left tree are redrawn in the former reflection band. Stars and beads appear sharper. Details previously obscured by glare include AI estimates. |
 | Gift details | The left gift's bow has rounder loops and reshaped ribbon ends. Diamond, stripe, and spot patterns on the three gifts are locally redrawn. |
-| Wooden base | Wood grain and engraved strokes gain definition and contrast; the wording “Merry Christmas” is retained. |
+| Wooden base | Wood grain and engraved strokes gain definition and contrast. The wording “Merry Christmas” is retained. |
 
 ## Model Generation and Reconstruction Adjustments
 
@@ -127,7 +128,7 @@ Some gifts projected from the snow, but the bunny and trees were part of the dom
 
 ### Tripo — cover-on input
 
-#### Tripo H2.5 — cover-on input
+#### Tripo H2.5
 
 The cover-on input used triangular topology, a 2,000,000-face limit, and 4K textures, with image enhancement, PBR, and part generation disabled. The result contained **502,094 faces**.
 
@@ -135,9 +136,9 @@ The cover-on input used triangular topology, a 2,000,000-face limit, and 4K text
 
 *Figure 6. Tripo H2.5 reconstructs the interior group but lacks the complete cover and wood base.*
 
-Trees, the bunny, and gifts have volumetric shapes. The snow insert is distorted, with extra rings and sheet-like structures. The incomplete product and geometry artifacts make this result unsuitable.
+Extra rings and thin sheets distort the snow insert.
 
-#### Tripo H3.5 Preview — cover-on input
+#### Tripo H3.5 Preview
 
 H3.5 Preview used the same cover-on image and shared settings as H2.5, with Ultra geometry disabled. The result contained **1,986,326 faces**.
 
@@ -145,11 +146,9 @@ H3.5 Preview used the same cover-on image and shared settings as H2.5, with Ultr
 
 *Figure 7. Tripo H3.5 preserves the base and interior more fully, but the cover is opaque and open at the front.*
 
-The wood base, circular snow insert, and interior group are more complete than in the H2.5 result. The opaque, open-front shell still fails to reproduce the complete transparent cover.
-
 ### Revising the input to expose the ornaments
 
-Neither platform produced a transparent cover with a clearly visible interior. We therefore placed the dome beside the assembly in a [revised reference image](references/cover_detached.png) so the ornaments could be seen directly. The appendix gives the image-editing prompt.
+Neither platform produced a transparent cover with a clearly visible interior. We therefore placed the dome beside the assembly in a [revised reference image](references/cover_detached.png) so the ornaments could be seen directly.
 
 #### Tripo H3.5 Ultra — detached-cover input
 
@@ -157,96 +156,58 @@ Neither platform produced a transparent cover with a clearly visible interior. W
 
 *Figure 8. The revised input places the glass cover beside the assembly.*
 
-The detached-cover reference produced an **Ultra** result with **5,375,070 faces**. Star-shaped tree tops, detailed decorations, and “Merry Christmas” lettering are visible in the white-shaded preview, but the assembly has no surrounding glass cover.
+The Ultra model contained **5,375,070 faces**. The star points and “Merry Christmas” lettering were visible even with textures hidden.
 
 [![Tripo H3.5 Ultra uncovered assembly](references/tripo_h35_ultra_solid.png)](references/tripo_h35_ultra_solid.png)
 
 *Figure 9. Tripo H3.5 Ultra retains detailed ornaments and visible lettering but lacks the glass cover.*
 
-The missing cover would require a separate reconstruction. The modest visual improvement over the first 6 Lite result did not justify the additional cost of H3.5 export.
+Adding the missing cover would require further modeling. The visual improvement over 6 Lite was too small to justify the H3.5 export fee.
 
-## Comparison and Final Model Selection
+## Preliminary Selection and Alternatives
 
 | Candidate | Main finding | Decision |
 | --- | --- | --- |
-| **Meshy 6 Lite** | The dome, base and main interior forms were present. Some small details merged. | **Selected for refinement** |
+| **Meshy 6 Lite** | The dome, base and main interior forms were present. Some small details merged. | **Initial prototype** |
 | Meshy 6 | More distinct ornaments and lettering. Export required a Pro subscription. | Higher-detail comparison |
 | Meshy 7.5 | Convincing front view, but the bunny and trees formed a relief on the dome. | Excluded |
 | Tripo H2.5 | Incomplete cover and base, distorted snow insert. | Excluded |
 | Tripo H3.5 Preview | Opaque shell with an open front. | Excluded |
 | Tripo H3.5 Ultra | Missing cover and limited visual gain for the export cost. | Excluded |
 
-### Selected model — Meshy 6 Lite v01
+### Meshy 6 Lite v01 as the baseline
 
-Meshy 6 captured finer detail, but **Meshy 6 Lite** already reproduced the overall shape and layout needed for a first prototype. Its cover, base and three-dimensional ornaments provided a usable starting point for further editing. The improvement in small decorative features did not justify paying for a Meshy 6 export, so we selected the available 6 Lite mesh.
-
-For **SnowGlobe_6Lite_MinimalRefinement_v01**, we followed a **minimum-change principle**. We retained all **380,906 source triangles**, the shapes and relative positions of the ornaments, and their existing connections. We adjusted material assignments and glass shading to reveal the interior, projected the wood grain and lettering from the [original 2D render](../traditional_modeling/references/01_Native_Blender_Render.png), and uniformly scaled the assembly to **200 mm** in height.
-
-We kept the editable scene for further structural refinement and uploaded v01 to Meshy for visual inspection.
+Meshy 6 resolved finer details, but 6 Lite captured the cover and ornaments at no additional export cost. For the first prototype, we adjusted the glass material and applied the wood grain and lettering from the [original render](../traditional_modeling/references/01_Native_Blender_Render.png). We kept all 380,906 triangles and their connections intact.
 
 | Front view | Oblique view |
 | :---: | :---: |
 | [![Front of the locally refined 6 Lite v01 model in Meshy](references/meshy6lite_reuploaded_preview.png)](references/meshy6lite_reuploaded_preview.png) | [![Oblique view of 6 Lite v01 showing visibility problems near the base](references/meshy6lite_selected_oblique.png)](references/meshy6lite_selected_oblique.png) |
 
-*Figure 10. Selected 6 Lite v01 in Meshy. The front view shows the ornaments and lettering. The oblique view reveals uneven visibility where the snow insert meets the base.*
+*Figure 10. Meshy 6 Lite v01 after material adjustments. The ornaments are visible from the front, but the snow rim appears uneven at an angle.*
 
-### Rear-view inspection
+## Further Reconstruction and Refinement
 
-In Meshy, the far side of the wooden base showed through the snow insert when viewed from behind. The size and position of the apparent gap changed as the model rotated.
+We scaled all four reconstructions from the [same image](references/input.png) to **200 mm** in height. The traditional model was **237.04 mm** wide.
 
-| Meshy with textures | Meshy in solid view |
+| Measure | Meshy 6 Lite v01 | Hunyuan3D<br>2.1 Shape | Hunyuan3D<br>Studio V3.6 | GPT + Blender |
+| --- | :---: | :---: | :---: | :---: |
+| Front view | [<img src="references/meshy6lite_front.png" alt="Meshy 6 Lite with the ornaments visible through the dome" width="152">](references/meshy6lite_front.png) | [<img src="references/hunyuan_shape.png" alt="Hunyuan3D Shape with a plain cover and base" width="152">](references/hunyuan_shape.png) | [<img src="references/hunyuan_studio.png" alt="Hunyuan3D Studio with the front of the dome missing" width="152">](references/hunyuan_studio.png) | [<img src="references/gpt_front.png" alt="GPT and Blender reconstruction with the cover in place" width="152">](references/gpt_front.png) |
+| Width × depth<br>(mm) | 248.88 × 248.94 | 243.66 × 243.42 | 252.81 × 253.04 | 237.96 × 237.96 |
+| Width difference | +4.99% | +2.79% | +6.65% | **+0.39%** |
+| Triangles | 380,906 | 553,052 | 488,080 | 404,392 |
+| Mesh objects | 1 | 1 | 1 | **69** |
+| Cover and<br>interior | Both present,<br>parts joined | Outer shell only | Interior present,<br>cover incomplete | Full cover,<br>separately editable |
+
+*Figure 11. We opened the Meshy and GPT + Blender OBJs in Blender for the two outer screenshots. The middle columns show the original Hunyuan3D exports.*
+
+## Final Model Selection
+
+We selected **GPT + Blender**. Its width was within **0.39%** of the traditional model, and we could adjust the glass independently of the snow and wood.
+
+| Assembled model | Cover hidden |
 | :---: | :---: |
-| [![Rear view with the far side of the wooden base showing through](references/meshy6lite_v01_rear_textured.png)](references/meshy6lite_v01_rear_textured.png) | [![Same rear view with a continuous base in solid shading](references/meshy6lite_v01_rear_solid.png)](references/meshy6lite_v01_rear_solid.png) |
+| [![Final reconstruction with the transparent cover in place](references/gpt_assembled.png)](references/gpt_assembled.png) | [![Interior view of the selected model](references/gpt_interior.png)](references/gpt_interior.png) |
 
-*Figure 11. The apparent opening disappears when textures are hidden at the same camera angle.*
+*Figure 12. The final OBJ in Blender’s Cycles viewport. Hiding only the cover reduced the visible object count from 69 to 68. The viewpoint stayed fixed.*
 
-The base appeared intact when Blender rendered the same GLB. The positions of all **380,906 triangles** matched the editable mesh, which had **no open boundary edges**. The GLB uses one material with transparency enabled for the glass, snow and wood. These findings suggest a problem with how the viewer displays overlapping surfaces.
-
-| Blender with the embedded texture | Blender with the separate opacity map |
-| :---: | :---: |
-| [![Hazy glass in the uploaded GLB rendered in Blender](references/meshy6lite_v01_rear_glb.png)](references/meshy6lite_v01_rear_glb.png) | [![Clearer interior with dark slivers still visible at the snow rim](references/meshy6lite_v01_rear_alpha_test.png)](references/meshy6lite_v01_rear_alpha_test.png) |
-
-*Figure 12. Rear views in Blender with the same camera and lighting. Only the opacity input changed for the test on the right.*
-
-Across 9,976 sample points on the rear dome, median opacity was **0.16** in the GLB and **0.06** in the separate texture. Lower opacity made the ornaments clearer. Dark slivers along the snow rim, a jagged white edge above the wood and breaks in the gold garlands remained visible.
-
-### Remaining limitations and next steps
-
-| Area | Proposed refinement |
-| --- | --- |
-| Glass and base | Give the dome its own transparent material and keep the snow and wood opaque. Check the exported opacity map and rotate the model through 360° in both viewers. |
-| Snow rim and decoration | Inspect the snow-to-dome junction in cross-section. Align the material boundaries with the rim and correct the patchy colors on the garlands, hat and ribbons. The base lettering is a texture effect. |
-| Geometry and assembly | Check the connected interfaces, cover cavity, base seat and locating recesses against the [traditional interface drawings](../traditional_modeling/references/04_Sections_and_Interfaces.png). |
-| Scale and manufacture | At the current size of approximately 248.88 × 248.93 × 200.00 mm, wall thickness, tolerances and physical fit still require assessment. |
-
-## Appendix: Reference and Texturing Prompts
-
-The prompts below correspond to the detached-cover reference and texturing the original Meshy 6 Lite geometry.
-
-<details>
-<summary>Exact detached-cover image-editing prompt</summary>
-
-```text
-Use case: precise-object-edit.
-Asset type: disassembled reference illustration for a two-part image-to-3D reconstruction workflow.
-Input image 1 is the EDIT TARGET: the existing preprocessed snow-globe product image.
-
-Create one wide landscape image showing the same product with its glass cover removed and placed separately to the right. On the left, preserve the wooden base, snow platform, two Christmas trees, central white bunny, three gifts and three small snowballs together as one intact assembly, in exactly the same relative layout and front-facing viewpoint as the source. Remove the glass cover from around that assembly so every interior subject is clearly visible. On the right, show ONLY the detached, empty clear glass cover standing upright on its lower circular rim. Show both groups completely, with a generous visible gap between them, on one plain light-gray background with soft even lighting.
-
-The detached glass cover should keep the source's rounded dome and short straight lower sides, at the same relative scale as the left assembly: its opening corresponds to the snow platform. Depict it as a thin, hollow, open-bottom transparent cover, with subtle edge highlights and a visible elliptical lower rim. Do not place another wooden base, snow platform, objects or lettering beneath or inside it.
-
-Preserve these source features on the left: taller green tree on the left and shorter green tree on the right, both with gold stars and gold decorations; one white bunny in the middle with two upright ears, red hat and red scarf; exactly three gifts in their original locations (pink-red diamond-pattern gift with pale bow on the left, small red striped gift with gold bow at front right, green spotted gift with red bow behind it); the same snow contour, three snowballs and brown wooden pedestal. Preserve the engraved wording "Merry Christmas". Keep the bunny's shape, ears, face, hat and pose, tree silhouettes, gift shapes, colors and proportions faithful to the source.
-
-Change the cover's position and extend the canvas to fit the separated presentation. Do not redesign or scatter the interior objects. Do not duplicate the base or add any parts. Keep the cover transparent rather than opaque white. No arrows, labels, dimension lines, captions, borders or watermark.
-```
-
-</details>
-
-<details>
-<summary>Exact texturing prompt</summary>
-
-```text
-Texture this existing Christmas snow globe without changing its geometry. Outer dome: clear colorless transparent glass, very low roughness, nonmetallic, subtle edge reflections; keep it undecorated with no painted trees, rabbits or snow. Interior: two green Christmas trees with gold stars and ornaments; white bunny with black eyes, pink nose, red Santa hat and scarf; white snow platform and snowballs; red and green gift boxes with gold or cream ribbons. Pedestal: warm brown wood grain, dark engraved-looking cursive words "Merry Christmas" centered on the front. Keep each material on its corresponding part. Preserve all existing shapes and positions. No extra objects or repeated scene imagery on the dome.
-```
-
-</details>
+The [model comparison and engineering validation report](../comparison_and_validation/Comparison_and_Validation_Report.en.md) examines mesh quality and assembly fit.

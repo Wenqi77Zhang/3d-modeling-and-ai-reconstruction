@@ -30,17 +30,55 @@
 *.tif
 *.tiff
 
-# Only the four figures referenced by the traditional report are public.
+# Only reports and their cited figures and tables are published.
+/traditional_modeling/*
+!/traditional_modeling/Traditional_Modeling_Report.en.md
+!/traditional_modeling/references/
+/traditional_modeling/references/*
 !/traditional_modeling/references/01_Native_Blender_Render.png
 !/traditional_modeling/references/02_Orthographic_Views.png
 !/traditional_modeling/references/03_Exploded_Assembly.png
 !/traditional_modeling/references/04_Sections_and_Interfaces.png
 
-# AI working files stay local; publish only these selected documents/figures.
 /ai_reconstruction/*
-!/ai_reconstruction/README.md
 !/ai_reconstruction/AI_Reconstruction_Report.en.md
 !/ai_reconstruction/references/
 /ai_reconstruction/references/*
+!/ai_reconstruction/references/cover_detached.png
+!/ai_reconstruction/references/gpt_assembled.png
+!/ai_reconstruction/references/gpt_front.png
+!/ai_reconstruction/references/gpt_interior.png
+!/ai_reconstruction/references/hunyuan_shape.png
+!/ai_reconstruction/references/hunyuan_studio.png
 !/ai_reconstruction/references/input.png
-!/ai_reconstruction/references/comparison.png
+!/ai_reconstruction/references/meshy6_bow.png
+!/ai_reconstruction/references/meshy6_bunny.png
+!/ai_reconstruction/references/meshy6_solid.png
+!/ai_reconstruction/references/meshy6_star.png
+!/ai_reconstruction/references/meshy6_texture.png
+!/ai_reconstruction/references/meshy6lite_bow.png
+!/ai_reconstruction/references/meshy6lite_bunny.png
+!/ai_reconstruction/references/meshy6lite_front.png
+!/ai_reconstruction/references/meshy6lite_reuploaded_preview.png
+!/ai_reconstruction/references/meshy6lite_selected_oblique.png
+!/ai_reconstruction/references/meshy6lite_solid.png
+!/ai_reconstruction/references/meshy6lite_star.png
+!/ai_reconstruction/references/meshy6lite_texture.png
+!/ai_reconstruction/references/meshy75_repeat_inside.png
+!/ai_reconstruction/references/meshy75_repeat_solid.png
+!/ai_reconstruction/references/meshy75_repeat_texture.png
+!/ai_reconstruction/references/tripo_h25_preview.png
+!/ai_reconstruction/references/tripo_h35_preview.png
+!/ai_reconstruction/references/tripo_h35_ultra_solid.png
+
+/comparison_and_validation/*
+!/comparison_and_validation/Comparison_and_Validation_Report.en.md
+!/comparison_and_validation/references/
+/comparison_and_validation/references/*
+!/comparison_and_validation/references/cover_fit.png
+!/comparison_and_validation/references/edge_distribution.png
+!/comparison_and_validation/references/material_preview.png
+!/comparison_and_validation/references/model_comparison.png
+!/comparison_and_validation/references/object_edges.csv
+!/comparison_and_validation/references/thickness_comparison.png
+!/comparison_and_validation/references/thickness_samples.csv
